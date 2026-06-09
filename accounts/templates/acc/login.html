@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- This is the login page for the Habit Tracker App -->
+<html lang="en">
+<head>
+    <!-- Page title for the browser tab -->
+    <title>Login</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <!-- Main container for the login form -->
+    <div class="reg" style="background-color: white; padding: 40px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px;">
+        <!-- Login form -->
+        <form action="{% url 'login' %}" method="POST" style="display: flex; flex-direction: column;">
+            <!-- CSRF token for security -->
+            {% csrf_token %}
+
+            <!-- Username input field -->
+            <label for="name" style="margin-bottom: 5px; font-weight: bold;">Username:</label>
+            <input type="text" name="username" id="name" style="padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px;" required>
+            <br>
+
+            <!-- Password input field -->
+            <label for="password" style="margin-bottom: 5px; font-weight: bold;">Password:</label>
+            <input type="password" name="userpassword" id="password" style="padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px;" required>
+            <br>
+
+            <!-- Submit button -->
+            <button type="submit" style="padding: 12px; background-color: #007BFF; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; transition: background-color 0.3s;">Login</button>
+        </form>
+    </div>
+</body>
+</html>
